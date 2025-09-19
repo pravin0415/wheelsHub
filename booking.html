@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Booking - WheelsHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .booking-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            max-width: 90%;
+            margin: 20px 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .fare-container {
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            background-color: #f0f8ff;
+            border-radius: 5px;
+        }
+
+        .btn-book {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #0056b3;
+        }
+
+        .confirmation-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .payment-container {
+            margin-top: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .car-image-preview {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <a href="index.html">
+            <h1>Wheels<span style="color: #007bff;">Hub</span></h1>
+        </a>
+    </div>
+
+    <div class="booking-container">
+        <h2>Book Your <span id="car-name">Car</span></h2>
+
+        <div id="car-image-container">
+            <img id="car-image-preview" class="car-image-preview" src="" alt="Car Image">
+        </div>
+
+        <form id="booking-form" action="process_booking.php" method="POST">
+            <input type="hidden" name="user_id" id="user_id">
+            <input type="hidden" name="fare" id="fare-value">
+            <input type="hidden" name="car_image" id="car-image">
+
+            <label for="car">Car Selected:</label>
+            <input type="text" id="car-name-input" name="car" readonly>
+
+            <label for="pickup-location">Pick-up Location:</label>
+            <select id="pickup-location" name="pickup-location" required>
+                <option value="">Select Location</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="thane">Thane</option>
+                <option value="vashi">Vashi</option>
+                <option value="pune">Pune</option>
+                <option value="bangalore">Bangalore</option>
+            </select>
+
+            <label for="pickup-date">Pick-up Date:</label>
+            <input type="date" id="pickup-date" name="pickup-date" required>
+
+            <label for="pickup-time">Pick-up Time:</label>
+            <input type="time" id="pickup-time" name="pickup-time" required>
+
+            <label for="drop-date">Drop-off Date:</label>
+            <input type="date" id="drop-date" name="drop-date" required>
+
+            <label for="drop-time">Drop-off Time:</label>
+            <input type="time" id="drop-time" name="drop-time" required>
+
+            <label for="payment">Payment Method:</label>
+            <select id="payment" name="payment" onchange="showPaymentFields()" required>
+                <option value="">Select Payment Method</option>
+                <option value="credit">Credit Card</option>
+                <option value="debit">Debit Card</option>
+                <option value="upi">UPI</option>
+                <option value="cash">Cash</option>
+            </select>
+
+            <div id="card-fields" class="hidden payment-container">
+                <label for="card-number">Card Number:</label>
+                <input type="text" id="card-number" name="card-number" placeholder="Enter card number">
+
+                <label for="cvv">CVV:</label>
+                <input type="password" id="cvv" name="cvv" placeholder="CVV">
+            </div>
+
+            <div id="upi-field" class="hidden payment-container">
+                <label for="upi-id">UPI ID:</label>
+                <input type="text" id="upi-id" name="upi-id" placeholder="Enter UPI ID">
+            </div>
+
+            <div class="fare-container">
+                Estimated Fare: <span id="fare">Rs. 0/day</span>
+            </div>
+
+            <button type="submit" class="btn-book">Confirm Booking</button>
+        </form>
+
+        <div class="confirmation-message" id="confirmation-message"></div>
+    </div>
+
+    <script>
+        // Car data with images
+        const carData = {
+            "Toyota Fortuner": {
+                fare: 8500,
+                image: "car1.avif"
+            },
+            "Mercedes GLE350d": {
+                fare: 11000,
+                image: "car2.jpg"
+            },
+            "BMW 3Series": {
+                fare: 12599,
+                image: "car3.webp"
+            },
+            "Innova Crysta": {
+                fare: 5000,
+                image: "suv.webp"
+            },
+            "Kia Seltos": {
+                fare: 3000,
+                image: "car6.jpg"
+            }
+        };
+
+        // Display messages from URL parameters
+        function displayMessages() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const success = urlParams.get('success');
+
+            if (error) {
+                showAlert(error, 'error');
+            }
+
+            if (success) {
+                showAlert(success, 'success');
+            }
+        }
+
+        // Show alert message
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+
+            const form = document.getElementById('booking-form');
+            if (form) {
+                form.insertBefore(alertDiv, form.firstChild);
+
+                setTimeout(() => {
+                    alertDiv.remove();
+                }, 5000);
+            }
+        }
+
+        // Toggle payment fields based on selection
+        function showPaymentFields() {
+            const paymentMethod = document.getElementById("payment").value;
+            document.getElementById("card-fields").classList.add("hidden");
+            document.getElementById("upi-field").classList.add("hidden");
+
+            if (paymentMethod === "credit" || paymentMethod === "debit") {
+                document.getElementById("card-fields").classList.remove("hidden");
+            } else if (paymentMethod === "upi") {
+                document.getElementById("upi-field").classList.remove("hidden");
+            }
+        }
+
+        // Get car details from URL parameters
+        function getCarDetails() {
+            const params = new URLSearchParams(window.location.search);
+            const carName = params.get("car");
+            const fare = params.get("fare");
+
+            if (carName) {
+                document.getElementById("car-name").textContent = carName;
+                document.getElementById("car-name-input").value = carName;
+
+                // Set fare from URL or from our car data
+                const finalFare = fare || (carData[carName] ? carData[carName].fare : 0);
+                document.getElementById("fare").textContent = `Rs. ${finalFare}/day`;
+                document.getElementById("fare-value").value = finalFare;
+
+                // Set car image if available
+                if (carData[carName] && carData[carName].image) {
+                    document.getElementById("car-image-preview").src = carData[carName].image;
+                    document.getElementById("car-image").value = carData[carName].image;
+                    document.getElementById("car-image-container").style.display = 'block';
+                }
+            }
+        }
+
+        // Calculate total fare based on days
+        function calculateTotalFare() {
+            const pickupDate = new Date(document.getElementById("pickup-date").value);
+            const dropDate = new Date(document.getElementById("drop-date").value);
+
+            if (pickupDate && dropDate && dropDate >= pickupDate) {
+                const days = Math.ceil((dropDate - pickupDate) / (1000 * 60 * 60 * 24)) || 1;
+                const dailyFare = parseFloat(document.getElementById("fare-value").value);
+                const totalFare = days * dailyFare;
+
+                document.getElementById("fare").textContent = `Rs. ${totalFare.toFixed(2)} (${days} day${days > 1 ? 's' : ''})`;
+                document.getElementById("fare-value").value = totalFare.toFixed(2);
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener("DOMContentLoaded", function () {
+            displayMessages();
+            getCarDetails();
+
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById("pickup-date").min = today;
+            document.getElementById("drop-date").min = today;
+
+            // Update drop date min when pickup date changes
+            document.getElementById("pickup-date").addEventListener("change", function () {
+                const pickupDate = this.value;
+                document.getElementById("drop-date").min = pickupDate;
+                calculateTotalFare();
+            });
+
+            // Calculate fare when drop date changes
+            document.getElementById("drop-date").addEventListener("change", function () {
+                calculateTotalFare();
+            });
+
+            // Check user session
+            checkUserSession();
+        });
+
+        // Check if user is logged in
+        function checkUserSession() {
+            fetch('check_session.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.loggedIn) {
+                        document.getElementById('user_id').value = data.userId;
+                    } else {
+                        window.location.href = 'login.html?redirect=booking';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error checking session:', error);
+                    showAlert('Error verifying your session. Please try again.', 'error');
+                });
+        }
+
+        // Validate form before submission
+        document.getElementById("booking-form").addEventListener("submit", function (e) {
+            const pickupDate = new Date(document.getElementById("pickup-date").value);
+            const dropDate = new Date(document.getElementById("drop-date").value);
+            const paymentMethod = document.getElementById("payment").value;
+
+            if (!pickupDate || !dropDate) {
+                e.preventDefault();
+                showAlert("Please select both pickup and drop dates", "error");
+                return;
+            }
+
+            if (dropDate < pickupDate) {
+                e.preventDefault();
+                showAlert("Drop date must be after pickup date", "error");
+                return;
+            }
+
+            if (!paymentMethod) {
+                e.preventDefault();
+                showAlert("Please select a payment method", "error");
+                return;
+            }
+
+            if ((paymentMethod === "credit" || paymentMethod === "debit") &&
+                (!document.getElementById("card-number").value || !document.getElementById("cvv").value)) {
+                e.preventDefault();
+                showAlert("Please enter card details", "error");
+                return;
+            }
+
+            if (paymentMethod === "upi" && !document.getElementById("upi-id").value) {
+                e.preventDefault();
+                showAlert("Please enter UPI ID", "error");
+                return;
+            }
+
+            // Calculate final fare before submission
+            calculateTotalFare();
+        });
+    </script>
+</body>
+
+</html>

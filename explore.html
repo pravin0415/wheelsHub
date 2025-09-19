@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Cars - Wheels Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="explore.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Only added styles for the view details functionality */
+        .car-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 15px;
+            color: black;
+        }
+
+        .car-details.expanded {
+            max-height: 500px;
+            padding: 10px 15px;
+
+            border-top: 1px solid #eee;
+        }
+
+        .btn-details {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Wheels<span>Hub</span></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html" class="active">Collection</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="explore-hero">
+            <div class="explore-hero-content">
+                <h1>Find Your Perfect Car</h1>
+                <p>Browse our extensive collection of premium vehicles</p>
+                <div class="search-container">
+                    <input type="text" placeholder="Search by make, model, or keywords..." class="search-input">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="explore-section">
+            <div class="explore-container">
+                <div class="filter-sidebar">
+                    <div class="filter-header">
+                        <h3>Filters</h3>
+                        <button class="clear-filters">Clear All</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Vehicle Type</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="sedan">
+                                <span class="checkmark"></span>
+                                Sedan
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="suv">
+                                <span class="checkmark"></span>
+                                SUV
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="coupe">
+                                <span class="checkmark"></span>
+                                Coupe
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="truck">
+                                <span class="checkmark"></span>
+                                Truck
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="convertible">
+                                <span class="checkmark"></span>
+                                Convertible
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Brand</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="audi">
+                                <span class="checkmark"></span>
+                                Audi
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="bmw">
+                                <span class="checkmark"></span>
+                                BMW
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="mercedes">
+                                <span class="checkmark"></span>
+                                Mercedes-Benz
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="toyota">
+                                <span class="checkmark"></span>
+                                Toyota
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="honda">
+                                <span class="checkmark"></span>
+                                Honda
+                            </label>
+                        </div>
+                        <button class="show-more">Show More</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="range-slider">
+                            <div class="price-inputs">
+                                <div>
+                                    <label>Min</label>
+                                    <input type="number" class="min-price" value="0">
+                                </div>
+                                <div>
+                                    <label>Max</label>
+                                    <input type="number" class="max-price" value="100000">
+                                </div>
+                            </div>
+                            <div class="slider-container">
+                                <div class="slider-track"></div>
+                                <input type="range" min="0" max="100000" value="0" class="min-range">
+                                <input type="range" min="0" max="100000" value="100000" class="max-range">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Year</h4>
+                        <div class="year-selector">
+                            <select class="min-year">
+                                <option value="">From</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+                                <option value="2019">2019</option>
+                                <option value="2018">2018</option>
+                            </select>
+                            <select class="max-year">
+                                <option value="">To</option>
+                                <option value="2023" selected>2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                                <option value="2020">2020</option>
+                                <option value="2019">2019</option>
+                                <option value="2018">2018</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h4>Features</h4>
+                        <div class="filter-options">
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="leather">
+                                <span class="checkmark"></span>
+                                Leather Seats
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="navigation">
+                                <span class="checkmark"></span>
+                                Navigation System
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="bluetooth">
+                                <span class="checkmark"></span>
+                                Bluetooth
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="camera">
+                                <span class="checkmark"></span>
+                                Backup Camera
+                            </label>
+                            <label class="filter-checkbox">
+                                <input type="checkbox" value="sunroof">
+                                <span class="checkmark"></span>
+                                Sunroof
+                            </label>
+                        </div>
+                        <button class="show-more">Show More</button>
+                    </div>
+
+                    <button class="apply-filters-btn">Apply Filters</button>
+                </div>
+
+                <div class="cars-container">
+                    <div class="cars-header">
+                        <div class="results-count">
+                            <span>Showing available vehicles nearby</span>
+                        </div>
+                        <div class="view-options">
+                            <div class="sort-by">
+                                <label>Sort by:</label>
+                                <select>
+                                    <option value="relevance">Relevance</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="year-new">Year: Newest First</option>
+                                    <option value="year-old">Year: Oldest First</option>
+                                </select>
+                            </div>
+                            <div class="view-toggle">
+                                <button class="grid-view active"><i class="fas fa-th"></i></button>
+                                <button class="list-view"><i class="fas fa-list"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cars-grid">
+                        <!-- Car Card 1 - Updated with details section -->
+                        <div class="car-card" data-type="sedan" data-brand="audi">
+                            <div class="car-image">
+                                <img src="audia4.webp" alt="Audi A4">
+                                <div class="car-tag">Featured</div>
+                                <div class="car-actions">
+                                    <button class="action-btn compare-btn" title="Compare"><i
+                                            class="fas fa-exchange-alt"></i></button>
+                                    <button class="action-btn favorite-btn" title="Add to Favorites"><i
+                                            class="far fa-heart"></i></button>
+                                    <button class="action-btn quickview-btn" title="Quick View"><i
+                                            class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="car-info">
+                                <h3>Audi A4 Premium</h3>
+                                <div class="car-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 2023</span>
+                                    <span><i class="fas fa-tachometer-alt"></i> 12,500 mi</span>
+                                    <span><i class="fas fa-gas-pump"></i>Petrol</span>
+                                </div>
+                                <div class="car-features">
+                                    <span>Automatic</span>
+                                    <span>Leather</span>
+                                    <span>Navigation</span>
+                                </div>
+                                <div class="car-price-container">
+                                    <div class="car-price">Rs.12,500</div>
+                                    <button class="btn-details" onclick="toggleDetails(this)">View Details</button>
+                                </div>
+                                <div class="car-details">
+                                    <div>Engine: 2.0L TFSI Turbocharged</div>
+                                    <div>Power: 248 bhp @ 5000 rpm</div>
+                                    <div>Torque: 273 lb-ft @ 1600 rpm</div>
+                                    <div>Transmission: 7-speed S tronic</div>
+                                    <div>Drivetrain: Quattro AWD</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car Card 2 - Updated with details section -->
+                        <div class="car-card" data-type="suv" data-brand="bmw">
+                            <div class="car-image">
+                                <img src="bmwx5.jpg" alt="BMW X5">
+                                <div class="car-tag">New Arrival</div>
+                                <div class="car-actions">
+                                    <button class="action-btn compare-btn" title="Compare"><i
+                                            class="fas fa-exchange-alt"></i></button>
+                                    <button class="action-btn favorite-btn" title="Add to Favorites"><i
+                                            class="far fa-heart"></i></button>
+                                    <button class="action-btn quickview-btn" title="Quick View"><i
+                                            class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="car-info">
+                                <h3>BMW X5 xDrive40i</h3>
+                                <div class="car-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 2023</span>
+                                    <span><i class="fas fa-tachometer-alt"></i> 8,200 mi</span>
+                                    <span><i class="fas fa-gas-pump"></i> Diesel</span>
+                                </div>
+                                <div class="car-features">
+                                    <span>Automatic</span>
+                                    <span>AWD</span>
+                                    <span>Panoramic Roof</span>
+                                </div>
+                                <div class="car-price-container">
+                                    <div class="car-price">Rs.14,900</div>
+                                    <button class="btn-details" onclick="toggleDetails(this)">View Details</button>
+                                </div>
+                                <div class="car-details">
+                                    <div>Engine: 3.0L TwinPower Turbo I6</div>
+                                    <div>Power: 335 bhp @ 5500 rpm</div>
+                                    <div>Torque: 331 lb-ft @ 1500 rpm</div>
+                                    <div>Transmission: 8-speed automatic</div>
+                                    <div>Drivetrain: xDrive AWD</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car Card 3 - Updated with details section -->
+                        <div class="car-card" data-type="sedan" data-brand="mercedes">
+                            <div class="car-image">
+                                <img src="eclass350.webp" alt="Mercedes E-Class">
+                                <div class="car-actions">
+                                    <button class="action-btn compare-btn" title="Compare"><i
+                                            class="fas fa-exchange-alt"></i></button>
+                                    <button class="action-btn favorite-btn" title="Add to Favorites"><i
+                                            class="far fa-heart"></i></button>
+                                    <button class="action-btn quickview-btn" title="Quick View"><i
+                                            class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="car-info">
+                                <h3>Mercedes-Benz E350</h3>
+                                <div class="car-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 2022</span>
+                                    <span><i class="fas fa-tachometer-alt"></i> 15,800 mi</span>
+                                    <span><i class="fas fa-gas-pump"></i>Petrol</span>
+                                </div>
+                                <div class="car-features">
+                                    <span>Automatic</span>
+                                    <span>Leather</span>
+                                    <span>Heated Seats</span>
+                                </div>
+                                <div class="car-price-container">
+                                    <div class="car-price">Rs.12,700</div>
+                                    <button class="btn-details" onclick="toggleDetails(this)">View Details</button>
+                                </div>
+                                <div class="car-details">
+                                    <div>Engine: 2.0L Turbo I4</div>
+                                    <div>Power: 255 bhp @ 5800 rpm</div>
+                                    <div>Torque: 273 lb-ft @ 1800 rpm</div>
+                                    <div>Transmission: 9G-TRONIC</div>
+                                    <div>Drivetrain: RWD</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car Card 4 - Updated with details section -->
+                        <div class="car-card" data-type="suv" data-brand="toyota">
+                            <div class="car-image">
+                                <img src="car1.webp" alt="Toyota RAV4">
+                                <div class="car-tag">Best Seller</div>
+                                <div class="car-actions">
+                                    <button class="action-btn compare-btn" title="Compare"><i
+                                            class="fas fa-exchange-alt"></i></button>
+                                    <button class="action-btn favorite-btn" title="Add to Favorites"><i
+                                            class="far fa-heart"></i></button>
+                                    <button class="action-btn quickview-btn" title="Quick View"><i
+                                            class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="car-info">
+                                <h3>Toyota Fortuner</h3>
+                                <div class="car-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 2023</span>
+                                    <span><i class="fas fa-tachometer-alt"></i> 5,600 mi</span>
+                                    <span><i class="fas fa-gas-pump"></i>Diesel</span>
+                                </div>
+                                <div class="car-features">
+                                    <span>Automatic</span>
+                                    <span>AWD</span>
+                                    <span>Apple CarPlay</span>
+                                </div>
+                                <div class="car-price-container">
+                                    <div class="car-price">Rs.8500</div>
+                                    <button class="btn-details" onclick="toggleDetails(this)">View Details</button>
+                                </div>
+                                <div class="car-details">
+                                    <div>Engine: 2.8L Turbo Diesel</div>
+                                    <div>Power: 201 bhp @ 3400 rpm</div>
+                                    <div>Torque: 369 lb-ft @ 1600 rpm</div>
+                                    <div>Transmission: 6-speed automatic</div>
+                                    <div>Drivetrain: 4WD with low-range</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car Card 5 - Updated with details section -->
+                        <div class="car-card" data-type="coupe" data-brand="bmw">
+                            <div class="car-image">
+                                <img src="suv.webp" alt="innova">
+                                <div class="car-actions">
+                                    <button class="action-btn compare-btn" title="Compare"><i
+                                            class="fas fa-exchange-alt"></i></button>
+                                    <button class="action-btn favorite-btn" title="Add to Favorites"><i
+                                            class="far fa-heart"></i></button>
+                                    <button class="action-btn quickview-btn" title="Quick View"><i
+                                            class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="car-info">
+                                <h3>Innova Crysta</h3>
+                                <div class="car-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 2021</span>
+                                    <span><i class="fas fa-tachometer-alt"></i> 3,200 mi</span>
+                                    <span><i class="fas fa-gas-pump"></i> Diesel</span>
+                                </div>
+                                <div class="car-features">
+                                    <span>Manual</span>
+                                    <span>RWD</span>
+                                    <span>Carbon Fiber</span>
+                                </div>
+                                <div class="car-price-container">
+                                    <div class="car-price">Rs.9,500</div>
+                                    <button class="btn-details" onclick="toggleDetails(this)">View Details</button>
+                                </div>
+                                <div class="car-details">
+                                    <div>Engine: 2.4L GD Diesel</div>
+                                    <div>Power: 148 bhp @ 3400 rpm</div>
+                                    <div>Torque: 360 Nm @ 1200-2600 rpm</div>
+                                    <div>Transmission: 5-speed manual</div>
+                                    <div>Drivetrain: RWD</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car Card 6 - Updated with details section -->
+                        <div class="car-card" data-type="sedan" data-brand="honda">
+                            <div class="car-image">
+                                <img src="car6.jpg" alt="seltos">
+                                <div class="car-tag">Value</div>
+                                <div class="car-actions">
+                                    <button class="action-btn compare-btn" title="Compare"><i
+                                            class="fas fa-exchange-alt"></i></button>
+                                    <button class="action-btn favorite-btn" title="Add to Favorites"><i
+                                            class="far fa-heart"></i></button>
+                                    <button class="action-btn quickview-btn" title="Quick View"><i
+                                            class="fas fa-eye"></i></button>
+                                </div>
+                            </div>
+                            <div class="car-info">
+                                <h3>Kia Seltos</h3>
+                                <div class="car-meta">
+                                    <span><i class="fas fa-calendar-alt"></i> 2022</span>
+                                    <span><i class="fas fa-tachometer-alt"></i> 18,500 mi</span>
+                                    <span><i class="fas fa-gas-pump"></i> Petrol</span>
+                                </div>
+                                <div class="car-features">
+                                    <span>Automatic</span>
+                                    <span>FWD</span>
+                                    <span>Leather</span>
+                                </div>
+                                <div class="car-price-container">
+                                    <div class="car-price">Rs.8,000</div>
+                                    <button class="btn-details" onclick="toggleDetails(this)">View Details</button>
+                                </div>
+                                <div class="car-details">
+                                    <div>Engine: 1.4L Turbo Petrol</div>
+                                    <div>Power: 138 bhp @ 6000 rpm</div>
+                                    <div>Torque: 242 Nm @ 1500 rpm</div>
+                                    <div>Transmission: 7-speed DCT</div>
+                                    <div>Drivetrain: FWD</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Quick View Modal (unchanged) -->
+    <div class="quickview-modal" id="quickviewModal">
+        <!-- ... existing modal content ... -->
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Wheels<span>Hub</span></h2>
+                <p>Premium vehicles for every ride</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Only added this function for the view details functionality
+        function toggleDetails(button) {
+            const detailsDiv = button.closest('.car-card').querySelector('.car-details');
+            detailsDiv.classList.toggle('expanded');
+            button.textContent = detailsDiv.classList.contains('expanded') ? 'Hide Details' : 'View Details';
+        }
+    </script>
+    <script src="script.js"></script>
+    <script src="explore.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,877 @@
+/* Explore Page Specific Styles */
+:root {
+    --primary-color: #e63946;
+    --secondary-color: #1d3557;
+    --accent-color: #457b9d;
+    --light-color: #f1faee;
+    --dark-color: #1d3557;
+    --text-color: #333;
+    --text-light: #f1faee;
+    --gray-light: #f8f9fa;
+    --gray: #e9ecef;
+    --gray-dark: #6c757d;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    --border-radius: 8px;
+    --container-width: 1200px;
+}
+
+/* Hero Section */
+.explore-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('/placeholder.svg?height=600&width=1200&text=Luxury+Cars') center/cover no-repeat;
+    padding: 6rem 5%;
+    text-align: center;
+    color: white;
+}
+
+.explore-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.explore-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.explore-hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.search-container {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    font-size: 1rem;
+}
+
+.search-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-btn:hover {
+    background-color: #d62839;
+}
+
+/* Explore Section */
+.explore-section {
+    padding: 3rem 5%;
+    background-color: var(--gray-light);
+}
+
+.dark .explore-section {
+    background-color: var(--gray-light);
+}
+
+.explore-container {
+    display: flex;
+    gap: 2rem;
+}
+
+/* Filter Sidebar */
+.filter-sidebar {
+    width: 300px;
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.dark .filter-sidebar {
+    background-color: var(--gray);
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray);
+}
+
+.filter-header h3 {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+}
+
+.dark .filter-header h3 {
+    color: var(--dark-color);
+}
+
+.clear-filters {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.clear-filters:hover {
+    text-decoration: underline;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray);
+}
+
+.filter-group h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.dark .filter-group h4 {
+    color: var(--dark-color);
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 30px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-color);
+}
+
+.dark .filter-checkbox {
+    color: var(--dark-color);
+}
+
+.filter-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: var(--gray);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.filter-checkbox:hover input ~ .checkmark {
+    background-color: #ccc;
+}
+
+.filter-checkbox input:checked ~ .checkmark {
+    background-color: var(--primary-color);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.filter-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.filter-checkbox .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.show-more {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 0.8rem;
+    transition: var(--transition);
+}
+
+.show-more:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+.range-slider {
+    margin-top: 1rem;
+}
+
+.price-inputs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.price-inputs div {
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+}
+
+.price-inputs label {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: var(--gray-dark);
+}
+
+.price-inputs input {
+    padding: 8px;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+}
+
+.slider-container {
+    position: relative;
+    height: 6px;
+    margin: 1rem 0;
+}
+
+.slider-track {
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    background-color: var(--gray);
+    border-radius: 3px;
+}
+
+.min-range, .max-range {
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.min-range::-webkit-slider-thumb, .max-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.year-selector {
+    display: flex;
+    gap: 1rem;
+}
+
+.year-selector select {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    background-color: white;
+}
+
+.dark .year-selector select {
+    background-color: var(--gray-light);
+    color: var(--dark-color);
+}
+
+.apply-filters-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.apply-filters-btn:hover {
+    background-color: #d62839;
+}
+
+/* Cars Container */
+.cars-container {
+    flex: 1;
+}
+
+.cars-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.results-count {
+    font-size: 1rem;
+    color: var(--gray-dark);
+}
+
+.view-options {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.sort-by {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sort-by label {
+    color: var(--gray-dark);
+}
+
+.sort-by select {
+    padding: 8px;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    background-color: white;
+}
+
+.dark .sort-by select {
+    background-color: var(--gray-light);
+    color: var(--dark-color);
+}
+
+.view-toggle {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.view-toggle button {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dark .view-toggle button {
+    background-color: var(--gray-light);
+    color: var(--dark-color);
+}
+
+.view-toggle button.active {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+/* Cars Grid */
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.cars-grid.list-view {
+    grid-template-columns: 1fr;
+}
+
+.car-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.dark .car-card {
+    background-color: var(--gray);
+}
+
+.car-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.car-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.car-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.car-card:hover .car-image img {
+    transform: scale(1.05);
+}
+
+.car-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.car-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: var(--transition);
+}
+
+.car-card:hover .car-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--secondary-color);
+}
+
+.action-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.car-info {
+    padding: 1.5rem;
+}
+
+.car-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--secondary-color);
+}
+
+.dark .car-info h3 {
+    color: var(--dark-color);
+}
+
+.car-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+    color: var(--gray-dark);
+    font-size: 0.9rem;
+}
+
+.car-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.car-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.car-features span {
+    background-color: var(--gray-light);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--gray-dark);
+}
+
+.dark .car-features span {
+    background-color: var(--gray);
+    color: var(--dark-color);
+}
+
+.car-price-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.car-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.btn-details {
+    padding: 8px 16px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-details:hover {
+    background-color: var(--primary-color);
+}
+
+/* List View Styles */
+.cars-grid.list-view .car-card {
+    display: flex;
+}
+
+.cars-grid.list-view .car-image {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.cars-grid.list-view .car-image img {
+    height: 100%;
+}
+
+.cars-grid.list-view .car-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cars-grid.list-view .car-price-container {
+    margin-top: auto;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 3rem;
+}
+
+.page-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 1px solid var(--gray);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dark .page-btn {
+    background-color: var(--gray-light);
+    color: var(--dark-color);
+}
+
+.page-btn.active, .page-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.prev-page, .next-page {
+    width: auto;
+    padding: 0 15px;
+}
+
+/* Quick View Modal */
+.quickview-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.quickview-modal.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+    border-radius: var(--border-radius);
+    position: relative;
+    overflow: hidden;
+}
+
+.dark .modal-content {
+    background-color: var(--gray-light);
+    color: var(--dark-color);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+    color: var(--gray-dark);
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    color: var(--primary-color);
+}
+
+.modal-body {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.modal-gallery {
+    flex: 1;
+    min-width: 300px;
+    padding: 1.5rem;
+}
+
+.main-image {
+    margin-bottom: 1rem;
+}
+
+.main-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+.thumbnail-images {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.thumbnail {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.thumbnail:hover, .thumbnail.active {
+    opacity: 1;
+    border: 2px solid var(--primary-color);
+}
+
+.modal-info {
+    flex: 1;
+    min-width: 300px;
+    padding: 1.5rem;
+}
+
+.modal-info h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.dark .modal-info h2 {
+    color: var(--dark-color);
+}
+
+.modal-price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.modal-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.meta-item i {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.meta-item span {
+    font-size: 0.9rem;
+    color: var(--gray-dark);
+    margin-bottom: 0.3rem;
+}
+
+.meta-item strong {
+    font-size: 1rem;
+    color: var(--secondary-color);
+}
+
+.dark .meta-item strong {
+    color: var(--dark-color);
+}
+
+.modal-description, .modal-features {
+    margin-bottom: 1.5rem;
+}
+
+.modal-description h3, .modal-features h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: var(--secondary-color);
+}
+
+.dark .modal-description h3, .dark .modal-features h3 {
+    color: var(--dark-color);
+}
+
+.modal-description p {
+    color: var(--gray-dark);
+    line-height: 1.6;
+}
+
+.modal-features ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+
+.modal-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-dark);
+}
+
+.modal-features li i {
+    color: var(--accent-color);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .explore-container {
+        flex-direction: column;
+    }
+    
+    .filter-sidebar {
+        width: 100%;
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .explore-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .cars-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .cars-grid.list-view .car-card {
+        flex-direction: column;
+    }
+    
+    .cars-grid.list-view .car-image {
+        width: 100%;
+    }
+    
+    .modal-body {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 576px) {
+    .search-container {
+        flex-direction: column;
+    }
+    
+    .search-input {
+        border-radius: var(--border-radius);
+        margin-bottom: 0.5rem;
+    }
+    
+    .search-btn {
+        border-radius: var(--border-radius);
+    }
+    
+    .modal-features ul {
+        grid-template-columns: 1fr;
+    }
+}

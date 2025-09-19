@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WheelsHub - Rent Vehicles for your ride</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Wheels<span>Hub</span></h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="explore.html">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <div class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-secondary" id="loginBtn">Login</a>
+                <a href="signup.html" class="btn btn-primary" id="signupBtn">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Premium Cars for Your Ride</h1>
+                <p>Discover the perfect vehicle to elevate your journey</p>
+                <div class="hero-buttons">
+                    <a href="#featured" class="btn btn-primary">Explore Collection</a>
+                    <!-- <a href="login.html" class="btn btn-secondary">Login</a> -->
+                </div>
+            </div>
+        </section>
+
+        <section id="featured" class="featured">
+            <div class="section-header">
+                <h2>Featured Cars</h2>
+                <p>Our most popular </p>
+            </div>
+            <div class="featured-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="car1.avif" alt="fortuner">
+                        <div class="product-tag">Bestseller</div>
+                    </div>
+                    <!-- Changes made here -->
+                    <div class="product-info" carmodel="fortuner">
+                        <h3 class="car-name">Toyota Fortuner</h3>
+                        <p class="car-description">High-performance 7 seater SUV</p>
+                        <div class="product-price">Rs.8500<span>/day</span></div>
+                        <a href="booking.html?car=Toyota%20Fortuner&fare=8500" class="btn-cart">Book now</a>
+
+                    </div>
+
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="car2.jpg" alt="Luxury Wheel">
+                        <div class="product-tag">Premium</div>
+                    </div>
+                    <!-- Changes made here -->
+                    <div class="product-info" carmodel="Mercedes GLE350d">
+                        <h3 class="car-name">Mercedes GLE350d</h3>
+                        <p class="car-description">Luxury 5 seater full size SUV </p>
+                        <div class="product-price">Rs.11000<span>/day</span></div>
+                        <a href="booking.html?car=Mercedees%20GLE350d&fare=11000" class="btn-cart">Book now</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="car3.webp" alt="Sedan Wheel">
+                        <div class="product-tag">New</div>
+                    </div>
+                    <!-- Changes made here -->
+                    <div class="product-info" carmodel="BMW 3Series">
+                        <h3 class="car-name">BMW 3Series</h3>
+                        <p class="car-description">Super Luxury 5 seater Sedan</p>
+                        <div class="product-price">Rs.12,599<span>/day</span></div>
+                        <a href="booking.html?car=BMW%203Series&fare=12599" class="btn-cart">Book now</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="banner">
+            <div class="banner-content">
+                <h2>Limited Time Offer</h2>
+                <p>Get 15% off on all premium Vehicles</p>
+                <a href="#collections" class="btn btn-accent">Rent Now</a>
+            </div>
+        </section>
+
+        <section id="collections" class="collections">
+            <div class="section-header">
+                <h2>Our Collections</h2>
+                <p>Find the perfect match for your Ride</p>
+            </div>
+            <div class="category-tabs">
+                <button class="tab active" data-category="all">All</button>
+                <button class="tab" data-category="sport">SUV</button>
+                <button class="tab" data-category="luxury">Luxury</button>
+                <button class="tab" data-category="offroad">Hatchback</button>
+            </div>
+            <div class="collections-grid">
+                <div class="collection-card" data-category="sport">
+                    <img src="suv.webp" alt="SUV Collection">
+                    <h3>Suv Series</h3>
+                    <p>Performance-focused vehicles</p>
+                </div>
+                <div class="collection-card" data-category="luxury">
+                    <img src="luxury.jpeg" alt="Luxury Collection">
+                    <h3>Luxury Series</h3>
+                    <p>Elegant and sophisticated</p>
+                </div>
+                <div class="collection-card" data-category="offroad">
+                    <img src="hatchback.jpg" alt="Off-road Collection">
+                    <h3>Hatchback</h3>
+                    <p>Durable and rugged</p>
+                </div>
+                <div class="collection-card" data-category="sport">
+                    <img src="compact.jpeg" alt="Racing Collection">
+                    <h3>Compact series</h3>
+                    <p>Affordable vehicles</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Wheels Hub</h2>
+                    <p>Founded in 2020, Wheels Hub has been providing premium vehicles and exceptional service to car
+                        enthusiasts worldwide.</p>
+                    <p>Our mission is to offer the best collection of rented cars that combine style, performance, and
+                        durability at competitive prices.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-number">10k+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">25+</span>
+                            <span class="stat-label">Vehicles</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Brand Partners</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We're here to help with the car you need</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Our Location</h3>
+                            <p> Teen hath naka,Thane west</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h3>Phone Number</h3>
+                            <p>+91 99390 21345</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email Address</h3>
+                            <p>info@wheelshub.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Working Hours</h3>
+                            <p>Mon-Sun: 9AM-6PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm" action="contact.php" method="POST">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>Wheels<span>Hub</span></h2>
+                <p>Premium vehicles for every ride</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/_pravin04_/"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#featured">Featured</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 WheelsHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>
